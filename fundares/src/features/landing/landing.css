@@ -1,0 +1,60 @@
+/* ============================================================
+   Landing · chrome compartido entre secciones de ranking
+   (shell de sección, fondo salvia con textura de hoja, blobs,
+   y encabezados de sección).
+   ============================================================ */
+.section { position: relative; padding: clamp(80px, 12vh, 150px) 0; }
+
+/* Fondo salvia con estampado sutil de hojas (Manual de Marca) */
+.rank-bg {
+  position: relative;
+  background: linear-gradient(180deg, var(--bg) 0%, var(--salvia-100) 30%, var(--salvia-100) 70%, var(--bg) 100%);
+  overflow: hidden;
+}
+.rank-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: .5;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><g fill='none' stroke='%23bfe0c2' stroke-width='2' opacity='.6'><path d='M30 18 C46 24 50 44 34 58 C30 62 24 60 22 54 C16 38 18 24 30 18Z'/><path d='M30 24 L29 56'/></g></svg>");
+  background-size: 120px 120px;
+}
+
+/* Blobs de fondo que flotan */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: .5;
+  z-index: 0;
+  will-change: transform;
+}
+.blob--1 {
+  width: 420px; height: 420px;
+  background: radial-gradient(circle, #9bd4f0, transparent 70%);
+  left: -120px; top: 8%;
+  animation: floatA 16s ease-in-out infinite;
+}
+.blob--2 {
+  width: 480px; height: 480px;
+  background: radial-gradient(circle, #b9e6b3, transparent 70%);
+  right: -160px; top: 42%;
+  animation: floatB 19s ease-in-out infinite;
+}
+@keyframes floatA { 0%,100% { transform: translate(0,0); } 50% { transform: translate(40px,30px); } }
+@keyframes floatB { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-50px,-30px); } }
+
+/* Encabezado de sección */
+.sec-head {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto clamp(40px, 6vh, 70px);
+}
+.sec-head h2 { font-size: clamp(2.1rem, 6vw, 3.6rem); color: var(--teal-900); margin-top: 10px; }
+.sec-head p { margin-top: 16px; color: var(--muted); font-size: clamp(1rem, 2.2vw, 1.12rem); line-height: 1.55; }
+
+@media (prefers-reduced-motion: reduce) {
+  .blob { animation: none; }
+}

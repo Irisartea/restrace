@@ -1,0 +1,56 @@
+/* Nav fijo: transparente sobre el hero, sólido (con logo) al pasarlo. */
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px clamp(18px, 4vw, 46px);
+  transition: background .4s ease, box-shadow .4s ease, padding .4s ease;
+}
+.nav--solid {
+  background: rgba(255, 255, 255, .86);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 var(--line);
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+/* El logo solo aparece cuando el nav se vuelve sólido */
+.nav__logo {
+  display: flex;
+  align-items: center;
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: opacity .4s ease, transform .4s ease;
+}
+.nav--solid .nav__logo { opacity: 1; transform: none; }
+.nav__logo img { height: 30px; }
+
+.nav__right { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 30px); }
+
+.nav__link {
+  font-weight: 700;
+  font-size: .94rem;
+  color: #fff;
+  text-decoration: none;
+  position: relative;
+  opacity: .92;
+  transition: opacity .25s;
+}
+.nav--solid .nav__link { color: var(--teal-900); }
+.nav__link::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 100%; bottom: -6px;
+  height: 2px;
+  background: var(--verde);
+  transition: right .3s ease;
+}
+.nav__link:hover { opacity: 1; }
+.nav__link:hover::after { right: 0; }
+
+/* Los links de texto se ocultan en móvil; el CTA siempre visible */
+.nav__link--hide { display: none; }
+@media (min-width: 780px) { .nav__link--hide { display: inline; } }

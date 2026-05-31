@@ -1,0 +1,32 @@
+/* Footer teal con cierre de marca + datos de contacto (Manual de Marca). */
+.foot {
+  position: relative;
+  background: var(--teal-900);
+  color: #fff;
+  padding: clamp(80px, 14vh, 150px) 0 50px;
+  overflow: hidden;
+  text-align: center;
+}
+.foot__leaf {
+  position: absolute;
+  inset: 0;
+  opacity: .08;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><g fill='none' stroke='%239fce97' stroke-width='2'><path d='M30 18 C46 24 50 44 34 58 C30 62 24 60 22 54 C16 38 18 24 30 18Z'/></g></svg>");
+  background-size: 90px 90px;
+}
+.foot h2 { font-size: clamp(2rem, 6vw, 4rem); position: relative; z-index: 1; }
+.foot h2 .g { color: var(--verde-300); }
+.foot .meta {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  gap: clamp(20px, 5vw, 60px);
+  flex-wrap: wrap;
+  margin-top: 40px;
+  color: rgba(255, 255, 255, .6);
+  font-size: .82rem;
+  letter-spacing: .06em;
+}
+.foot .meta b { display: block; color: #fff; font-weight: 700; letter-spacing: 0; margin-top: 6px; font-size: 1rem; }
+.foot .pill { margin-top: 36px; }

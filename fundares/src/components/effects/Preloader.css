@@ -1,0 +1,24 @@
+/* Preloader: isotipo pulsando + anillo girando, se desvanece on load. */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--bg);
+  display: grid;
+  place-items: center;
+}
+.preloader__inner { display: grid; place-items: center; gap: 18px; }
+.preloader__iso { width: 78px; animation: plPulse 1.2s ease-in-out infinite; }
+.preloader__ring {
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  border: 3px solid var(--salvia-200);
+  border-top-color: var(--teal);
+  animation: plSpin .8s linear infinite;
+}
+@keyframes plSpin { to { transform: rotate(360deg); } }
+@keyframes plPulse { 0%,100% { transform: scale(1); opacity: .85; } 50% { transform: scale(1.08); opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader__iso, .preloader__ring { animation: none; }
+}

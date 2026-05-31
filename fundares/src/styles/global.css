@@ -1,0 +1,54 @@
+/* ============================================================
+   Fundares · Estilos globales (reset + base tipográfica + utils)
+   ============================================================ */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--body);
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img { display: block; max-width: 100%; }
+
+a { color: inherit; }
+
+/* Contenedor central */
+.wrap { width: min(1160px, 92vw); margin-inline: auto; }
+
+/* Títulos display */
+h1, h2, h3 {
+  font-family: var(--display);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -.01em;
+}
+
+/* Eyebrow / kicker reutilizable */
+.eyebrow {
+  font-family: var(--body);
+  font-weight: 800;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  font-size: .72rem;
+  color: var(--verde-600);
+}
+
+/* Texto con relleno de gradiente de marca */
+.tealword {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Máscara para reveals tipo cortina */
+.mask { overflow: hidden; display: block; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

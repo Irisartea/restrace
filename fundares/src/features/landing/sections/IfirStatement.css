@@ -1,0 +1,31 @@
+/* Reveal teal: enunciado de qué mide el ranking (IFIR). */
+.reveal {
+  background: var(--teal-900);
+  color: #fff;
+  padding: clamp(90px, 16vh, 180px) 0;
+  position: relative;
+  overflow: hidden;
+}
+.reveal .wrap { text-align: center; position: relative; z-index: 1; }
+.reveal h2 { font-size: clamp(2rem, 6.4vw, 4.4rem); line-height: 1.05; }
+.reveal .accent { color: var(--verde-300); }
+.reveal p {
+  margin: 26px auto 0;
+  max-width: 600px;
+  color: rgba(255, 255, 255, .82);
+  font-size: clamp(1rem, 2.3vw, 1.2rem);
+  line-height: 1.6;
+}
+.ifir-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 30px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .2);
+  background: rgba(255, 255, 255, .06);
+  font-weight: 700;
+  font-size: .92rem;
+}
+.ifir-chip b { font-family: var(--display); color: var(--verde-300); }

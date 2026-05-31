@@ -1,0 +1,13 @@
+/* Campo de hojas flotantes del hero (animadas con GSAP desde Hero). */
+.leaves {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.leaf { position: absolute; will-change: transform, opacity; }
+.leaf svg { width: 100%; height: auto; display: block; }
+.leaf path.blade { fill: var(--verde-300); }
+.leaf path.vein { stroke: rgba(255, 255, 255, .5); stroke-width: 2; fill: none; }
+.leaf--teal path.blade { fill: #7fc7c0; }
+.leaf--white path.blade { fill: rgba(255, 255, 255, .55); }

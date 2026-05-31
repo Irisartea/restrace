@@ -1,0 +1,66 @@
+/* ============================================================
+   Fundares · Design tokens
+   ============================================================ */
+:root {
+  /* Marca */
+  --teal: #00676a;
+  --teal-700: #024c4e;
+  --teal-900: #04393b;
+  --teal-950: #052b2d; /* sidebar / superficies oscuras */
+  --verde: #5da44f;
+  --verde-600: #4d9242;
+  --verde-300: #9fce97;
+  --verde-100: #cfe9ca;
+
+  /* Superficies salvia */
+  --salvia-50: #f5faf6; /* fondo del panel admin */
+  --salvia-100: #ebf6eb;
+  --salvia-200: #dcefda;
+
+  /* Texto y líneas */
+  --ink: #143028;
+  --ink-soft: #2b463d;
+  --muted: #5f756d;
+  --muted-strong: #4a5f57;
+  --line: #e4efe6;
+  --line-strong: #c8dcce;
+  --white: #fff;
+  --bg: #fbfdfb;
+
+  /* Acentos semánticos */
+  --warn: #c97a1c;
+  --warn-soft: #fbe9d3;
+  --danger: #c54141;
+  --danger-soft: #f7d9d9;
+  --info: #2b6f74;
+
+  /* Gradientes de marca (120°) */
+  --grad: linear-gradient(120deg, var(--teal), var(--verde));
+  --grad-soft: linear-gradient(120deg, #e9f5ea, #d8eed6);
+  --grad-dark: linear-gradient(
+    135deg,
+    var(--teal-950) 0%,
+    var(--teal-900) 60%,
+    var(--teal-700) 100%
+  );
+
+  /* Radios */
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  /* Sombras */
+  --shadow-xs: 0 1px 2px rgba(4, 40, 38, 0.04);
+  --shadow-sm:
+    0 1px 2px rgba(4, 40, 38, 0.05), 0 6px 18px rgba(4, 40, 38, 0.06);
+  --shadow-md: 0 12px 40px rgba(4, 40, 38, 0.12);
+  --shadow-lg: 0 24px 60px rgba(4, 40, 38, 0.16);
+
+  /* Tipografías */
+  --display: "Fredoka", system-ui, sans-serif;
+  --body: "Mulish", system-ui, sans-serif;
+
+  /* Layout admin */
+  --sidebar-w: 264px;
+}

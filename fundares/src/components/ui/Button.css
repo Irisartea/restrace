@@ -1,0 +1,35 @@
+/* Botón píldora con gradiente de marca (CTA) + variante ghost. */
+.pill {
+  font-family: var(--body);
+  font-weight: 800;
+  font-size: .92rem;
+  border: none;
+  cursor: pointer;
+  padding: 11px 22px;
+  border-radius: 999px;
+  background: var(--grad);
+  background-size: 160% 160%;
+  background-position: 0 0;
+  color: #fff;
+  text-decoration: none;
+  display: inline-block;
+  box-shadow: 0 8px 22px rgba(0, 103, 106, .28);
+  transition: transform .25s ease, box-shadow .25s ease, background-position .5s ease;
+}
+.pill:hover {
+  transform: translateY(-2px);
+  background-position: 100% 0;
+  box-shadow: 0 14px 30px rgba(0, 103, 106, .36);
+}
+
+/* Ghost: borde claro sobre fondos oscuros / hero */
+.pill--ghost {
+  background: transparent;
+  border: 1.6px solid rgba(255, 255, 255, .7);
+  box-shadow: none;
+  color: #fff;
+}
+.pill--ghost:hover { background: rgba(255, 255, 255, .14); }
+
+/* Cuando el nav es sólido, el ghost adopta colores de marca */
+.nav--solid .pill--ghost { border-color: var(--teal); color: var(--teal); }

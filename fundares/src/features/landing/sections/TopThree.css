@@ -1,0 +1,217 @@
+/* TOP 3 nacional · podio. Las columnas crecen (scaleY) al entrar. */
+.podium {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(10px, 2.5vw, 30px);
+  height: clamp(300px, 46vh, 420px);
+  margin-top: clamp(140px, 18vh, 180px);
+}
+.col {
+  position: relative;
+  flex: 0 0 auto;
+  width: clamp(96px, 24vw, 210px);
+  height: 100%;
+}
+
+.col__fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(var(--h) * 100%);
+  border-radius: 20px 20px 10px 10px;
+  background: var(--grad);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+.col__fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.18),
+    transparent 40%
+  );
+}
+.col--1 .col__fill {
+  background: linear-gradient(150deg, #0a7e80, var(--verde));
+}
+
+.col__rank {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(2.6rem, 7vw, 4.4rem);
+  color: rgba(255, 255, 255, 0.92);
+  z-index: 2;
+  line-height: 1;
+}
+.col__crown {
+  position: absolute;
+  left: 50%;
+  top: -2px;
+  transform: translate(-50%, -100%);
+  font-size: 1.5rem;
+  opacity: 0;
+}
+.col__avatar {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--h) * 100% - 28px);
+  transform: translateX(-50%);
+  z-index: 4;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: var(--display);
+  font-weight: 700;
+  color: #fff;
+  background: var(--teal);
+  border: 3px solid #fff;
+  box-shadow: var(--shadow-sm);
+  font-size: 1.1rem;
+}
+.col__chip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--h) * 100% + 40px);
+  transform: translateX(-50%);
+  z-index: 4;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 14px;
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+  width: max-content;
+  max-width: min(46vw, 200px);
+}
+.col__chip .name {
+  font-family: var(--display);
+  font-weight: 600;
+  color: var(--ink);
+  font-size: clamp(0.92rem, 2vw, 1.05rem);
+  line-height: 1.05;
+}
+.col__chip .rubro {
+  font-size: 0.72rem;
+  color: var(--verde-600);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 3px;
+}
+.col__chip .ifir {
+  font-family: var(--display);
+  font-weight: 700;
+  color: var(--teal);
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+  margin-top: 6px;
+}
+.col__chip .ifir small {
+  font-family: var(--body);
+  font-weight: 700;
+  font-size: 0.62rem;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+.col:hover .col__fill {
+  filter: brightness(1.05);
+}
+.col__grade {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--teal-900);
+  font-family: var(--display);
+  font-weight: 700;
+  border-radius: 9px;
+  padding: 2px 8px;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 680px) {
+  .col__chip {
+    padding: 7px 9px;
+  }
+  .col__chip .name {
+    font-size: 0.78rem;
+  }
+  .col__chip .rubro {
+    display: none;
+  }
+  .col__avatar {
+    width: 42px;
+    height: 42px;
+    font-size: 0.9rem;
+    bottom: calc(var(--h) * 100% - 21px);
+  }
+}
+
+/* ---------- SELECTOR DE ALCANCE (Top General / rubros) ---------- */
+.rank__filter {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 auto clamp(30px, 5vh, 56px);
+  padding: 6px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+}
+.rank__chip {
+  font-family: var(--body);
+  font-weight: 800;
+  font-size: 0.9rem;
+  border: none;
+  cursor: pointer;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  transition:
+    color 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.rank__chip:hover {
+  color: var(--teal-900);
+}
+.rank__chip.is-active {
+  color: #fff;
+  background: var(--grad);
+  box-shadow: 0 6px 16px rgba(0, 103, 106, 0.28);
+}
+
+/* Espacio para que los chips flotantes del podio no toquen el selector */
+.podium {
+  margin-top: clamp(60px, 9vh, 110px);
+}
+
+@media (max-width: 560px) {
+  .rank__filter {
+    border-radius: 18px;
+    padding: 5px;
+  }
+  .rank__chip {
+    padding: 9px 13px;
+    font-size: 0.8rem;
+  }
+}
