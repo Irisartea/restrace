@@ -1,27 +1,13 @@
 import { useEffect } from "react";
 import { AlertTriangle } from "lucide-react";
 
-/**
- * Modal de confirmación reutilizable. Bloquea Escape para cerrar,
- * scroll lock del body, primary button con foco automático.
- *
- *   <ConfirmDialog
- *     open={openDialog}
- *     title="Eliminar empresa"
- *     message="¿Estás seguro? Esta acción se puede revertir."
- *     confirmLabel="Eliminar"
- *     onConfirm={async () => { await desactivar(); cerrar(); }}
- *     onClose={cerrar}
- *     variant="danger"
- *   />
- */
 export default function ConfirmDialog({
   open,
   title,
   message,
   confirmLabel = "Confirmar",
   cancelLabel = "Cancelar",
-  variant = "default", // "default" | "danger"
+  variant = "default",
   loading = false,
   onConfirm,
   onClose,
@@ -76,4 +62,3 @@ export default function ConfirmDialog({
     </div>
   );
 }
-op;
